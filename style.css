@@ -103,9 +103,9 @@ footer a {
 /* Margin / Padding */
 
 header, footer, section {
-  padding:95px 10% 15px 10%;
+  padding: clamp(32px, 8vw, 95px) 10% 32px;
   margin: 0;
-  height: 100vh;
+  height: auto;
 }
 
 /* Layout & Flexbox */
@@ -330,10 +330,9 @@ header{
   width: auto;
 }
 .arrow{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
+    position: relative;
+    width: 30px;
+    margin: 32px auto 0;
 }
 .arrow span{
     display: block;
@@ -363,4 +362,34 @@ header{
         opacity: 0;
         transform: rotate(45deg) translate(20px,20px);
     }
+}
+
+/* Let content grow naturally instead of squeezing it into one phone screen. */
+img { max-width: 100%; }
+.name-container-top > div, .about-2 > *, .experience-entry { min-width: 0; }
+h1, h2, h4, h5, h6, p, a { overflow-wrap: anywhere; }
+section, footer { scroll-margin-top: 16px; }
+
+@media screen and (max-width: 700px) {
+  header, footer, section { padding: 32px 20px; }
+  nav { padding: 0; justify-content: flex-start; }
+  nav p { flex-basis: 100%; }
+  nav ul { display: flex; flex-wrap: wrap; gap: 0 20px; text-align: left; }
+  nav ul li { padding: 0; }
+  nav li a { display: inline-flex; align-items: center; min-height: 44px; }
+  .name-container-top, .name-container, .about-2, .date-and-job, .company-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .name-container-top { margin: 20px 0; padding: 20px; }
+  .profil { width: min(250px, 100%); height: auto; align-self: center; }
+  .about-2 img { height: auto; align-self: center; }
+  .date, .company-name { text-align: left; padding-right: 0; }
+  h1, h2 { font-size: clamp(28px, 8vw, 37px); }
+  .company-name { font-size: 24px; }
+  #skills h5 { flex: 0 0 100%; width: auto; text-align: left; margin-bottom: 8px; }
+  #skills div meter { min-width: 0; margin: 0 12px 0 0; }
+  #skills span { flex: 0 0 auto; }
+  header { background-attachment: scroll; }
 }

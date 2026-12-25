@@ -1,4 +1,12 @@
 @media print {
+	/* Printing remains content-driven regardless of screen size. */
+	header, footer, section { height: auto; min-height: 0; padding: 16px 0; }
+	.arrow { display: none; }
+	header, .img-shadow { animation: none; }
+	.experience-entry { break-inside: avoid; }
+	.name-container-top { flex-direction: column; align-items: flex-start; gap: 16px; margin: 0; padding: 16px; }
+	.name-container-top > div { max-width: 100%; }
+	.name-container-top .profil { width: 160px; max-width: 100%; height: auto; align-self: flex-start; }
 	nav, #wall, .dwnBtn{
 		display: none;
 	}
